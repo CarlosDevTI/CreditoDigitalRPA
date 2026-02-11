@@ -35,9 +35,23 @@ Con esto:
 ## Soporte de drivers Oracle
 
 `ORACLE_DRIVER`:
-- `auto` (default): prueba `python-oracledb`, luego `cx_Oracle`.
-- `oracledb`
+- `oracledb` (recomendado y validado)
+- `auto` (prueba `python-oracledb`, luego `cx_Oracle`)
 - `cx_oracle`
+
+Configuracion Oracle recomendada en `.env`:
+```env
+ORACLE_DRIVER=oracledb
+ORACLE_NAME=LINIX
+ORACLE_USER=L2K
+ORACLE_PASSWORD=L2K
+ORACLE_HOST=192.168.15.145
+ORACLE_PORT=1521
+ORACLE_ENCODING=UTF-8
+```
+
+El DSN se arma como:
+`HOST:PORT/NAME` (ejemplo: `192.168.15.145:1521/LINIX`)
 
 La ejecucion SP incluye fallback de firma para compatibilidad:
 1. `callproc(sp, [cedula, valor, out_cursor_var])`
@@ -144,6 +158,28 @@ python -m pip install -r requirements.txt
 ```powershell
 python manage.py runserver 0.0.0.0:8000
 ```
+
+## Despliegue con Docker
+
+Archivos incluidos:
+- `Dockerfile`
+- `docker-compose.yml`
+- `.dockerignore`
+
+Comandos:
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f linix-rpa-api
+```
+
+Parar:
+```bash
+docker compose down
+```
+
+Reinicio automatico:
+- `docker-compose.yml` usa `restart: unless-stopped`.
 
 ## cURL
 
