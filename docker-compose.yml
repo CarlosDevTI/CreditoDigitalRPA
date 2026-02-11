@@ -1,0 +1,17 @@
+services:
+  linix-rpa-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: linix-rpa-api
+    env_file:
+      - .env
+    ports:
+      - "8008:8008"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import socket; s=socket.socket(); s.settimeout(2); s.connect(('127.0.0.1', 8008)); s.close()\""]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
